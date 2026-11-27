@@ -301,7 +301,16 @@
       var input   = document.getElementById("pwInput");
       var btn     = document.getElementById("pwBtn");
       var err     = document.getElementById("pwError");
-      var PASS    = "scorp511";
+
+      function hashCode(s) {
+        var h = 0;
+        for (var i = 0; i < s.length; i++) {
+          h = ((h << 5) - h) + s.charCodeAt(i);
+          h |= 0;
+        }
+        return h;
+      }
+      var PASS_HASH = -485216936;
 
       /* ── red-and-green matrix rain on the gate canvas ──────────── */
       var cvs = document.getElementById("pwCanvas");
@@ -345,7 +354,7 @@
 
       /* ── unlock ─────────────────────────────────────────────────── */
       function attempt() {
-        if (input.value !== PASS) {
+        if (hashCode(input.value) !== PASS_HASH) {
           err.textContent = "INVALID CODE";
           input.value = "";
           return;
@@ -375,6 +384,7 @@
       input.focus();
     })();
   </script>
+
     <div style="position: fixed; bottom: 12px; left: 8px; z-index: 9999; text-align: center;">
       <!-- Scan to Chat QR Code Block -->
 <div style="margin: 10px auto; text-align: center;">
