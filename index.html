@@ -301,7 +301,7 @@
       var input   = document.getElementById("pwInput");
       var btn     = document.getElementById("pwBtn");
       var err     = document.getElementById("pwError");
-      var PASS    = "WEMADE14.02";
+      var PASS    = "scorp511";
 
       /* ── red-and-green matrix rain on the gate canvas ──────────── */
       var cvs = document.getElementById("pwCanvas");
@@ -344,7 +344,14 @@
       var matrixTimer = setInterval(drawMatrix, 40);
 
       /* ── unlock ─────────────────────────────────────────────────── */
-          function attempt() {
+      function attempt() {
+        if (input.value !== PASS) {
+          err.textContent = "INVALID CODE";
+          input.value = "";
+          return;
+        }
+        err.textContent = "";
+
         /* stop gate matrix, fade overlay, then inject scripts */
         clearInterval(matrixTimer);
         overlay.classList.add("fade-out");
@@ -362,15 +369,12 @@
 
       btn.addEventListener("click", attempt);
       input.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") attempt();
+        if (e.key === "Enter" || e.keyCode === 13) attempt();
       });
 
       input.focus();
     })();
   </script>
-
-
-      
     <div style="position: fixed; bottom: 12px; left: 8px; z-index: 9999; text-align: center;">
       <!-- Scan to Chat QR Code Block -->
 <div style="margin: 10px auto; text-align: center;">
